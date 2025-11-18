@@ -1,122 +1,196 @@
-//File Name EmployeeManager.java
+// File Name: EmployeeManager.java
 import java.io.*;
 import java.util.*;
 
 public class EmployeeManager {
+
     public static void main(String[] args) {
+
         // Check arguments
         if (args[0].equals("l")) {
-            System.out.println("Loading data ...");
-            try {
-                BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream("employees.txt")));
-                String l = r.readLine();
-                String e[] = l.split(",");
-                for (String emp : e) {
-                    System.out.println(emp);
-                }
-            } catch (Exception e) {}
-            System.out.println("Data Loaded.");
-        } else if (args[0].equals("s")) {
+
             System.out.println("Loading data ...");
             try {
                 BufferedReader r = new BufferedReader(
                         new InputStreamReader(
                                 new FileInputStream("employees.txt")));
+
+                String l = r.readLine();
+                String[] employees = l.split(",");
+
+                for (String emp : employees) {
+                    System.out.println(emp);
+                }
+
+            } catch (Exception e) {
+                // Handle silently
+            }
+
+            System.out.println("Data Loaded.");
+        }
+
+        else if (args[0].equals("s")) {
+
+            System.out.println("Loading data ...");
+            try {
+                BufferedReader r = new BufferedReader(
+                        new InputStreamReader(
+                                new FileInputStream("employees.txt")));
+
                 String l = r.readLine();
                 System.out.println(l);
-                String e[] = l.split(",");
+
+                String[] employees = l.split(",");
                 Random rand = new Random();
-                int idx = rand.nextInt(e.length);
-                System.out.println(e[idx]);
-            } catch (Exception e) {}
+                int idx = rand.nextInt(employees.length);
+
+                System.out.println(employees[idx]);
+
+            } catch (Exception e) {
+                // Handle silently
+            }
+
             System.out.println("Data Loaded.");
-        } else if (args[0].contains("+")) {
+        }
+
+        else if (args[0].contains("+")) {
+
             System.out.println("Loading data ...");
             try {
                 BufferedWriter w = new BufferedWriter(
                         new FileWriter("employees.txt", true));
-                String n = args[0].substring(1);
-                w.write(", " + n);
+
+                String newEmployee = args[0].substring(1);
+                w.write(", " + newEmployee);
                 w.close();
-            } catch (Exception e) {}
+
+            } catch (Exception e) {
+                // Handle silently
+            }
+
             System.out.println("Data Loaded.");
-        } else if (args[0].contains("?")) {
+        }
+
+        else if (args[0].contains("?")) {
+
             System.out.println("Loading data ...");
             try {
                 BufferedReader r = new BufferedReader(
                         new InputStreamReader(
                                 new FileInputStream("employees.txt")));
+
                 String l = r.readLine();
-                String e[] = l.split(",");
+                String[] employees = l.split(",");
+
                 boolean found = false;
-                String s = args[0].substring(1);
-                for (int i = 0; i < e.length && !found; i++) {
-                    if (e[i].equals(s)) {
+                String nameToSearch = args[0].substring(1);
+
+                for (int i = 0; i < employees.length && !found; i++) {
+                    if (employees[i].equals(nameToSearch)) {
                         System.out.println("Employee found!");
                         found = true;
                     }
                 }
-            } catch (Exception e) {}
+
+            } catch (Exception e) {
+                // Handle silently
+            }
+
             System.out.println("Data Loaded.");
-        } else if (args[0].contains("c")) {
+        }
+
+        else if (args[0].contains("c")) {
+
             System.out.println("Loading data ...");
             try {
                 BufferedReader r = new BufferedReader(
                         new InputStreamReader(
                                 new FileInputStream("employees.txt")));
+
                 String l = r.readLine();
                 char[] chars = l.toCharArray();
+
                 boolean inWord = false;
-                int count = 0;
+                int wordCount = 0;
+
                 for (char c : chars) {
                     if (c == ' ') {
                         if (!inWord) {
-                            count++;
+                            wordCount++;
                             inWord = true;
                         } else {
                             inWord = false;
                         }
                     }
                 }
-                System.out.println(count + " word(s) found " + chars.length);
-            } catch (Exception e) {}
+
+                System.out.println(wordCount + " word(s) found " + chars.length);
+
+            } catch (Exception e) {
+                // Handle silently
+            }
+
             System.out.println("Data Loaded.");
-        } else if (args[0].contains("u")) {
+        }
+
+        else if (args[0].contains("u")) {
+
             System.out.println("Loading data ...");
             try {
                 BufferedReader r = new BufferedReader(
                         new InputStreamReader(
                                 new FileInputStream("employees.txt")));
+
                 String l = r.readLine();
-                String e[] = l.split(",");
-                String n = args[0].substring(1);
-                for (int i = 0; i < e.length; i++) {
-                    if (e[i].equals(n)) {
-                        e[i] = "Updated";
+                String[] employees = l.split(",");
+
+                String nameToUpdate = args[0].substring(1);
+
+                for (int i = 0; i < employees.length; i++) {
+                    if (employees[i].equals(nameToUpdate)) {
+                        employees[i] = "Updated";
                     }
                 }
+
                 BufferedWriter w = new BufferedWriter(
                         new FileWriter("employees.txt"));
-                w.write(String.join(",", e));
+
+                w.write(String.join(",", employees));
                 w.close();
-            } catch (Exception e) {}
+
+            } catch (Exception e) {
+                // Handle silently
+            }
+
             System.out.println("Data Updated.");
-        } else if (args[0].contains("d")) {
+        }
+
+        else if (args[0].contains("d")) {
+
             System.out.println("Loading data ...");
             try {
                 BufferedReader r = new BufferedReader(
                         new InputStreamReader(
                                 new FileInputStream("employees.txt")));
+
                 String l = r.readLine();
-                String e[] = l.split(",");
-                String n = args[0].substring(1);
-                List<String> list = new ArrayList<>(Arrays.asList(e));
-                list.remove(n);
+                String[] employees = l.split(",");
+
+                String toDelete = args[0].substring(1);
+
+                List<String> list = new ArrayList<>(Arrays.asList(employees));
+                list.remove(toDelete);
+
                 BufferedWriter w = new BufferedWriter(
                         new FileWriter("employees.txt"));
+
                 w.write(String.join(",", list));
                 w.close();
-            } catch (Exception e) {}
+
+            } catch (Exception e) {
+                // Handle silently
+            }
+
             System.out.println("Data Deleted.");
         }
     }
